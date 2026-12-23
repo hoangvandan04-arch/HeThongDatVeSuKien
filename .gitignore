@@ -1,0 +1,24 @@
+# Build
+bin/
+obj/
+.vs/
+
+# IDE
+.vscode/
+.idea/
+
+# User settings
+*.user
+*.suo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
