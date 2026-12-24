@@ -8,11 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.5" />
     <PackageReference Include="RabbitMQ.Client" Version="7.3.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Event.Contracts\Event.Contracts.csproj" />
+    <ProjectReference Include="..\Event.Api\Event.Api.csproj" />
   </ItemGroup>
 </Project>

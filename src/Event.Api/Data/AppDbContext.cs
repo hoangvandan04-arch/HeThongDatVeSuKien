@@ -10,7 +10,8 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<Event> Events => Set<Event>();
+public DbSet<Event.Api.Entities.Event> Events
+    => Set<Event.Api.Entities.Event>();
 
     public DbSet<Booking> Bookings => Set<Booking>();
 
@@ -18,7 +19,7 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Event>(entity =>
+        modelBuilder.Entity<Event.Api.Entities.Event>(entity =>
         {
             entity.Property(e => e.Name)
                 .IsRequired()

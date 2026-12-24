@@ -1,4 +1,4 @@
-
+﻿
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -7,7 +7,7 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
     ports:
-      - "1433:1433"
+      - "14330:1433"
     volumes:
       - sqlserver_data:/var/opt/mssql
     restart: unless-stopped
@@ -28,3 +28,4 @@ services:
 volumes:
   sqlserver_data:
   rabbitmq_data:
+
