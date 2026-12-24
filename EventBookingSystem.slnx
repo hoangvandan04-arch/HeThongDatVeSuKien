@@ -4,5 +4,6 @@
     <Project Path="src/Event.Api/Event.Api.csproj" />
     <Project Path="src/Event.Client/Event.Client.csproj" />
     <Project Path="src/Event.Contracts/Event.Contracts.csproj" />
+    <Project Path="src/Event.Web/Event.Web.csproj" />
   </Folder>
 </Solution>

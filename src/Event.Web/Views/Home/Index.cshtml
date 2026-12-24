@@ -1,0 +1,85 @@
+﻿@model List<Event.Web.Models.EventViewModel>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var pictures = new[]
+    {
+        "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900",
+        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
+    };
+    var categories = new[] { "Concert", "Hội thảo", "Workshop" };
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">EVENTBOOKINGSYSTEM</span>
+        <h1>Đặt vé sự kiện<br />nhanh chóng, tiện lợi</h1>
+        <p>Khám phá các sự kiện hấp dẫn: concert, hội thảo,<br />
+           workshop và nhiều hơn nữa.</p>
+        <a class="btn btn-primary" href="#events">Xem sự kiện</a>
+        <a class="btn btn-outline" href="#lookup">Tra cứu đặt vé</a>
+    </div>
+</section>
+
+<section class="content-section" id="events">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">KHÁM PHÁ VÀ TRẢI NGHIỆM</span>
+            <h2>Sự kiện nổi bật</h2>
+        </div>
+        <span class="event-count">@Model.Count sự kiện</span>
+    </div>
+
+    @if (ViewBag.ApiError != null)
+    {
+        <div class="api-warning">@ViewBag.ApiError</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <h3>Chưa có dữ liệu sự kiện</h3>
+            <p>Hãy khởi động Event.Api rồi tải lại trang.</p>
+        </div>
+    }
+    else
+    {
+        <div class="event-grid">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <article class="event-card">
+                    <div class="event-image">
+                        <img src="@pictures[i % pictures.Length]" alt="@item.Name" />
+                        <span class="category">@categories[i % categories.Length]</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>@item.Name</h3>
+                        <div class="event-meta">
+                            <p><span>▦</span> @item.EventDate.ToString("dd/MM/yyyy HH:mm")</p>
+                            <p><span>♧</span> Giá vé: @item.Price.ToString("N0") VNĐ</p>
+                            <p><span>▤</span> Vé còn lại:
+                                <strong class="available">@item.AvailableTickets / @item.TotalTickets</strong>
+                            </p>
+                        </div>
+                        <div class="card-actions">
+                            <a class="btn-card-secondary" href="#events">Chi tiết</a>
+                            <a class="btn-card-primary" href="#lookup">Đặt vé</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+<section class="lookup-section" id="lookup">
+    <div class="lookup-box">
+        <div class="lookup-icon">⌕</div>
+        <div>
+            <h2>Tra cứu đặt vé</h2>
+            <p>Kiểm tra trạng thái yêu cầu đặt vé của bạn.</p>
+            <p class="lookup-note">Chức năng tra cứu sẽ được kết nối ở bước tiếp theo.</p>
+        </div>
+    </div>
+</section>
