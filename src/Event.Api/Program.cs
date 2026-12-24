@@ -123,4 +123,37 @@ app.MapPost("/api/bookings", async (
     });
 });
 
+
+app.MapGet("/api/bookings/{id:int}", async (int id, AppDbContext db) =>
+{
+    var booking = await db.Bookings
+        .AsNoTracking()
+        .FirstOrDefaultAsync(b => b.Id == id);
+
+    if (booking == null)
+    {
+        return Results.NotFound(new
+        {
+            Message = "Khong tim thay don dat ve."
+        });
+    }
+
+    var message = booking.Status switch
+    {
+        "Pending" => "Don dat ve dang cho xu ly.",
+        "Confirmed" => "Dat ve thanh cong.",
+        "Rejected" => "Dat ve that bai do khong du ve.",
+        "QueueError" => "Khong gui duoc yeu cau den he thong xu ly.",
+        _ => "Trang thai don dat ve: " + booking.Status
+    };
+
+    return Results.Ok(new BookingStatusDto
+    {
+        BookingId = booking.Id,
+        Status = booking.Status,
+        Message = message
+    });
+});
+
 app.Run();
+
