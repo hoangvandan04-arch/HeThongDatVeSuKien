@@ -1,33 +1,34 @@
 ﻿@model List<Event.Web.Models.EventViewModel>
 @{
-    ViewData["Title"] = "Trang chủ";
+    ViewData["Title"] = "Events";
+
     var pictures = new[]
     {
-        "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900",
-        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900",
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
+        "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700",
+        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700",
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700",
+        "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700"
     };
-    var categories = new[] { "Concert", "Hội thảo", "Workshop" };
+    var categories = new[] { "Concert", "Hội thảo", "Workshop", "Festival" };
 }
 
-<section class="hero">
-    <div class="hero-content">
-        <span class="hero-label">EVENTBOOKINGSYSTEM</span>
-        <h1>Đặt vé sự kiện<br />nhanh chóng, tiện lợi</h1>
-        <p>Khám phá các sự kiện hấp dẫn: concert, hội thảo,<br />
-           workshop và nhiều hơn nữa.</p>
-        <a class="btn btn-primary" href="#events">Xem sự kiện</a>
-        <a class="btn btn-outline" href="#lookup">Tra cứu đặt vé</a>
-    </div>
-</section>
+<section class="dashboard-content" id="events">
 
-<section class="content-section" id="events">
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow">KHÁM PHÁ VÀ TRẢI NGHIỆM</span>
-            <h2>Sự kiện nổi bật</h2>
+    <div class="toolbar">
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Tất cả (@Model.Count)</button>
+            <button class="filter-tab" data-filter="upcoming">Sắp diễn ra</button>
+            <button class="filter-tab" data-filter="available">Còn vé</button>
+            <button class="filter-tab" data-filter="soldout">Hết vé</button>
         </div>
-        <span class="event-count">@Model.Count sự kiện</span>
+
+        <div class="toolbar-actions">
+            <input id="eventSearch" class="search-box"
+                   type="search" placeholder="Tìm kiếm sự kiện..." />
+            <a href="#lookup" class="icon-action" title="Tra cứu booking">⌕</a>
+        </div>
     </div>
 
     @if (ViewBag.ApiError != null)
@@ -38,48 +39,135 @@
     @if (Model.Count == 0)
     {
         <div class="empty-state">
-            <h3>Chưa có dữ liệu sự kiện</h3>
-            <p>Hãy khởi động Event.Api rồi tải lại trang.</p>
+            <h3>Chưa có sự kiện</h3>
+            <p>Kiểm tra Event.Api tại localhost:5000.</p>
         </div>
     }
     else
     {
-        <div class="event-grid">
+        <div class="event-grid dashboard-grid" id="eventGrid">
             @for (var i = 0; i < Model.Count; i++)
             {
                 var item = Model[i];
-                <article class="event-card">
-                    <div class="event-image">
+                var upcoming = item.EventDate >= DateTime.Now;
+                var soldOut = item.AvailableTickets <= 0;
+
+                <article class="event-card dashboard-card"
+                         data-name="@item.Name.ToLowerInvariant()"
+                         data-upcoming="@upcoming.ToString().ToLower()"
+                         data-soldout="@soldOut.ToString().ToLower()">
+
+                    <div class="event-image dashboard-image">
                         <img src="@pictures[i % pictures.Length]" alt="@item.Name" />
                         <span class="category">@categories[i % categories.Length]</span>
                     </div>
-                    <div class="event-info">
+
+                    <div class="event-info dashboard-card-info">
+                        <div class="card-category">@categories[i % categories.Length]</div>
                         <h3>@item.Name</h3>
+
                         <div class="event-meta">
-                            <p><span>▦</span> @item.EventDate.ToString("dd/MM/yyyy HH:mm")</p>
-                            <p><span>♧</span> Giá vé: @item.Price.ToString("N0") VNĐ</p>
-                            <p><span>▤</span> Vé còn lại:
-                                <strong class="available">@item.AvailableTickets / @item.TotalTickets</strong>
-                            </p>
+                            <p>◷ @item.EventDate.ToString("dd/MM/yyyy · HH:mm")</p>
+                            <p>♙ @item.AvailableTickets vé còn lại</p>
                         </div>
-                        <div class="card-actions">
-                            <a class="btn-card-secondary" href="#events">Chi tiết</a>
-                            <a class="btn-card-primary" href="#lookup">Đặt vé</a>
+
+                        <div class="card-bottom">
+                            <strong class="event-price">@item.Price.ToString("N0") đ</strong>
+                            <a asp-controller="Home"
+                               asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="detail-button">
+                                Chi tiết
+                            </a>
                         </div>
                     </div>
                 </article>
             }
         </div>
+
+        <div id="noSearchResult" class="empty-state" style="display:none">
+            Không tìm thấy sự kiện phù hợp.
+        </div>
     }
 </section>
 
-<section class="lookup-section" id="lookup">
+<section class="lookup-section dashboard-lookup" id="lookup">
     <div class="lookup-box">
-        <div class="lookup-icon">⌕</div>
-        <div>
-            <h2>Tra cứu đặt vé</h2>
-            <p>Kiểm tra trạng thái yêu cầu đặt vé của bạn.</p>
-            <p class="lookup-note">Chức năng tra cứu sẽ được kết nối ở bước tiếp theo.</p>
+        <div class="lookup-heading">
+            <div class="lookup-symbol">⌕</div>
+            <div>
+                <h2>Tra cứu đặt vé</h2>
+                <p>Nhập mã booking để kiểm tra trạng thái xử lý.</p>
+            </div>
         </div>
+
+        <form id="lookupForm" class="lookup-form">
+            <input type="number" id="lookupId" min="1"
+                   placeholder="Nhập mã booking..." required />
+            <button type="submit" class="btn-card-primary">Tra cứu</button>
+        </form>
+
+        <div id="lookupResult" class="lookup-result"></div>
     </div>
 </section>
+
+<script>
+    const tabs = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.dashboard-card');
+    const search = document.getElementById('eventSearch');
+    const noResult = document.getElementById('noSearchResult');
+
+    let currentFilter = 'all';
+
+    function filterEvents() {
+        const keyword = search.value.toLowerCase().trim();
+        let visible = 0;
+
+        cards.forEach(card => {
+            const nameMatch = card.dataset.name.includes(keyword);
+            const filterMatch =
+                currentFilter === 'all' ||
+                (currentFilter === 'upcoming' && card.dataset.upcoming === 'true') ||
+                (currentFilter === 'available' && card.dataset.soldout === 'false') ||
+                (currentFilter === 'soldout' && card.dataset.soldout === 'true');
+
+            const show = nameMatch && filterMatch;
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+
+        if (noResult) noResult.style.display = visible === 0 ? '' : 'none';
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentFilter = tab.dataset.filter;
+            filterEvents();
+        });
+    });
+
+    search.addEventListener('input', filterEvents);
+
+    document.getElementById('lookupForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById('lookupId').value;
+        const result = document.getElementById('lookupResult');
+        result.textContent = 'Đang tra cứu...';
+
+        try {
+            const response = await fetch('/Home/BookingStatus?id=' + encodeURIComponent(id));
+            const data = await response.json();
+
+            if (!response.ok)
+                throw new Error(data.message || 'Không tìm thấy booking.');
+
+            result.textContent = 'Booking #' + data.bookingId +
+                ' | ' + data.status + ' | ' + data.message;
+        } catch (error) {
+            result.textContent = error.message;
+        }
+    });
+</script>

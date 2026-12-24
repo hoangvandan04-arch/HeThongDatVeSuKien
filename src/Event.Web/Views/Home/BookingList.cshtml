@@ -1,0 +1,54 @@
+﻿@model List<Event.Web.Models.EventViewModel>
+@{
+    ViewData["Title"] = "Đặt vé sự kiện";
+    var pictures = new[]
+    {
+        "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700",
+        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+    };
+}
+
+<section class="dashboard-content">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BOOKING</span>
+            <h2>Chọn sự kiện để đặt vé</h2>
+        </div>
+        <span class="event-count">@Model.Count sự kiện</span>
+    </div>
+
+    @if (ViewBag.ApiError != null)
+    {
+        <div class="api-warning">@ViewBag.ApiError</div>
+    }
+
+    <div class="event-grid dashboard-grid">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var item = Model[i];
+
+            <article class="event-card dashboard-card">
+                <div class="event-image dashboard-image">
+                    <img src="@pictures[i % pictures.Length]" alt="@item.Name" />
+                </div>
+
+                <div class="event-info dashboard-card-info">
+                    <h3>@item.Name</h3>
+                    <div class="event-meta">
+                        <p>◷ @item.EventDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        <p>Giá vé: @item.Price.ToString("N0") VNĐ</p>
+                        <p>Vé còn: @item.AvailableTickets</p>
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Booking"
+                       asp-route-id="@item.Id"
+                       class="detail-button">
+                        Chọn và đặt vé
+                    </a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

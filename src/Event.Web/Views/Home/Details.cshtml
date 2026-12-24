@@ -1,0 +1,52 @@
+﻿@model Event.Web.Models.EventViewModel
+@{
+    ViewData["Title"] = "Chi tiết sự kiện";
+}
+
+<section class="dashboard-content">
+    <a asp-action="Index" class="detail-back">← Quay lại danh sách sự kiện</a>
+
+    <div class="detail-page">
+        <div class="detail-cover">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1200"
+                 alt="@Model.Name" />
+        </div>
+
+        <div class="detail-content">
+            <span class="detail-tag">THÔNG TIN SỰ KIỆN</span>
+            <h2>@Model.Name</h2>
+            <p class="detail-description">@Model.Description</p>
+
+            <div class="detail-information">
+                <div class="detail-item">
+                    <small>Mã sự kiện</small>
+                    <strong>#@Model.Id</strong>
+                </div>
+                <div class="detail-item">
+                    <small>Thời gian tổ chức</small>
+                    <strong>@Model.EventDate.ToString("dd/MM/yyyy HH:mm")</strong>
+                </div>
+                <div class="detail-item">
+                    <small>Giá vé</small>
+                    <strong>@Model.Price.ToString("N0") VNĐ</strong>
+                </div>
+                <div class="detail-item">
+                    <small>Tổng số vé</small>
+                    <strong>@Model.TotalTickets</strong>
+                </div>
+                <div class="detail-item">
+                    <small>Vé còn lại</small>
+                    <strong class="available">@Model.AvailableTickets</strong>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a asp-action="Index" class="detail-back-button">Quay lại</a>
+                <a asp-action="Booking" asp-route-id="@Model.Id"
+                   class="detail-book-button">
+                    Đặt vé ngay
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

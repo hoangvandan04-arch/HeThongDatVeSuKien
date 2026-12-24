@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Kết quả đặt vé";
+}
+
+<section class="dashboard-content">
+    <div class="booking-confirmation">
+        <div class="confirmation-icon">✓</div>
+        <h2>Yêu cầu đặt vé</h2>
+
+        @if (ViewBag.BookingError != null)
+        {
+            <div class="api-warning">@ViewBag.BookingError</div>
+        }
+        else if (ViewBag.BookingId != null)
+        {
+            <p>Yêu cầu của bạn đã được gửi đến hệ thống.</p>
+            <p>Mã booking: <strong id="createdBookingId">@ViewBag.BookingId</strong></p>
+            <p>@ViewBag.BookingMessage</p>
+            <p>Trạng thái: <strong id="createdBookingStatus">Đang kiểm tra...</strong></p>
+        }
+        else
+        {
+            <p>Không có thông tin đặt vé để hiển thị.</p>
+        }
+
+        <a asp-action="Index" class="detail-book-button">Về trang chủ</a>
+    </div>
+</section>
+
+<script>
+    const createdId = document.getElementById('createdBookingId');
+
+    if (createdId) {
+        const id = createdId.textContent.trim();
+        const statusElement = document.getElementById('createdBookingStatus');
+
+        async function refreshStatus() {
+            try {
+                const response = await fetch('/Home/BookingStatus?id=' + encodeURIComponent(id));
+                const data = await response.json();
+
+                if (!response.ok)
+                    throw new Error(data.message || 'Không thể kiểm tra trạng thái.');
+
+                statusElement.textContent = data.status + ' - ' + data.message;
+
+                if (data.status === 'Pending') {
+                    setTimeout(refreshStatus, 2000);
+                }
+            } catch (error) {
+                statusElement.textContent = error.message;
+            }
+        }
+
+        refreshStatus();
+    }
+</script>

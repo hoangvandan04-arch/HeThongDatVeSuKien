@@ -7,26 +7,65 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="topbar">
-        <div class="nav-container">
-            <a class="brand" asp-controller="Home" asp-action="Index">
-                <span class="brand-icon">🎟</span>
-                EventBookingSystem
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">E</span>
+                <span>EventBooking</span>
             </a>
-            <nav>
-                <a class="active" asp-controller="Home" asp-action="Index">Trang chủ</a>
-                <a href="/#events">Sự kiện</a>
-                <a href="/#lookup">Tra cứu đặt vé</a>
+
+            <div class="menu-label">MENU CHÍNH</div>
+
+            <nav class="side-nav">
+                <a asp-controller="Home" asp-action="Index" class="side-link">
+                    <span>▦</span> Dashboard
+                </a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="events" class="side-link active">
+                    <span>▣</span> Sự kiện
+                </a>
+                <a asp-controller="Home" asp-action="BookingList" class="side-link">
+                    <span>◷</span> Đặt vé
+                </a>
+                <a asp-controller="Home" asp-action="BookingList" class="side-link">
+                    <span>♙</span> Tra cứu booking
+                </a>
             </nav>
-        </div>
-    </header>
 
-    <main>
-        @RenderBody()
-    </main>
+            <div class="menu-label secondary-label">HỆ THỐNG</div>
 
-    <footer class="footer">
-        <p>© 2026 EventBookingSystem - Hệ thống đặt vé sự kiện</p>
-    </footer>
+            <nav class="side-nav">
+                <a href="#" class="side-link"><span>▤</span> Báo cáo</a>
+                <a href="#" class="side-link"><span>⚙</span> Cài đặt</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Quản trị viên</strong>
+                    <small>Event Manager</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <div class="header-caption">EVENTBOOKINGSYSTEM</div>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+                <div class="header-actions">
+                    <span class="header-date">@DateTime.Now.ToString("dd/MM/yyyy")</span>
+                    <div class="avatar header-avatar">AD</div>
+                </div>
+            </header>
+
+            @RenderBody()
+
+            <footer class="dashboard-footer">
+                © 2026 EventBookingSystem · Hệ thống quản lý và đặt vé sự kiện
+            </footer>
+        </main>
+    </div>
 </body>
 </html>
+

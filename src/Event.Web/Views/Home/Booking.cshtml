@@ -1,0 +1,48 @@
+﻿@model Event.Web.Models.EventViewModel
+@{
+    ViewData["Title"] = "Đặt vé";
+}
+
+<section class="dashboard-content">
+    <a asp-action="Details" asp-route-id="@Model.Id" class="detail-back">
+        ← Quay lại chi tiết sự kiện
+    </a>
+
+    <div class="booking-page">
+        <div class="booking-event-summary">
+            <span class="detail-tag">SỰ KIỆN ĐANG CHỌN</span>
+            <h2>@Model.Name</h2>
+            <p>Ngày tổ chức: @Model.EventDate.ToString("dd/MM/yyyy HH:mm")</p>
+            <p>Giá vé: <strong>@Model.Price.ToString("N0") VNĐ</strong></p>
+            <p>Vé còn lại: <strong>@Model.AvailableTickets</strong></p>
+        </div>
+
+        <div class="booking-form-panel">
+            <h2>Thông tin đặt vé</h2>
+            <p>Vui lòng điền thông tin để gửi yêu cầu đặt vé.</p>
+
+            @if (TempData["BookingError"] != null)
+            {
+                <div class="api-warning">@TempData["BookingError"]</div>
+            }
+
+            <form asp-action="Book" method="post" class="booking-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="eventId" value="@Model.Id" />
+
+                <label>Mã người dùng</label>
+                <input type="text" name="userId"
+                       placeholder="Ví dụ: SV007" maxlength="50" required />
+
+                <label>Số lượng vé</label>
+                <input type="number" name="quantity" min="1"
+                       max="@Model.AvailableTickets" value="1" required />
+
+                <button type="submit" class="btn-card-primary"
+                        disabled="@(Model.AvailableTickets <= 0)">
+                    Xác nhận đặt vé
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
